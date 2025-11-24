@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seleccionar número (HTML + CSS)</title>
+  <style>
+    :root{
+      --size: 56px;
+      --gap: 12px;
+      --bg: #f5f6f8;
+      --btn: #e0e4ea;
+      --accent: #2563eb; /* color cuando está seleccionado */
+      --accent-contrast: #fff;
+      --text: #222;
+    }
+
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .selector {
+      display: flex;
+      gap: var(--gap);
+      padding: 16px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+      align-items: center;
+    }
+
+    /* escondemos los radios pero los dejamos accesibles */
+    .selector input[type="radio"]{
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* estilos de los botones (labels) */
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 12px;
+      background: var(--btn);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+      box-shadow: 0 3px 8px rgba(16,24,40,0.06);
+    }
+
+    .num:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(16,24,40,0.08);
+    }
+
+    /* estado seleccionado: cuando el radio está checked, estiliza su label adyacente */
+    input[type="radio"]:checked + label {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 10px 30px rgba(37,99,235,0.18);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* foco por teclado */
+    input[type="radio"]:focus + label {
+      outline: 3px solid rgba(37,99,235,0.18);
+      outline-offset: 4px;
+    }
+
+    /* versión compacta para pantallas pequeñas */
+    @media (max-width:380px){
+      :root{ --size:48px; --gap:8px; }
+    }
+  </style>
+</head>
+<body>
+  <form class="selector" aria-label="Seleccionar un número">
+    <input type="radio" id="n1" name="numero" value="1" checked>
+    <label class="num" for="n1">1</label>
+
+    <input type="radio" id="n2" name="numero" value="2">
+    <label class="num" for="n2">2</label>
+
+    <input type="radio" id="n3" name="numero" value="3">
+    <label class="num" for="n3">3</label>
+
+    <input type="radio" id="n4" name="numero" value="4">
+    <label class="num" for="n4">4</label>
+
+    <input type="radio" id="n5" name="numero" value="5">
+    <label class="num" for="n5">5</label>
+  </form>
+</body>
+</html>

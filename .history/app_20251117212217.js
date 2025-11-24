@@ -1,0 +1,3 @@
+function mostrarResultado(){
+    alert('')
+}

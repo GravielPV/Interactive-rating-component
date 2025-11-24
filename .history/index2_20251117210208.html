@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* Contenedor de los números */
+    .numeros {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Cada número */
+    .num {
+      width: 40px;
+      height: 40px;
+      background: lightgray;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 20px;
+    }
+
+    /* Ocultamos los radios */
+    input[type="radio"] {
+      display: none;
+    }
+
+    /* Cuando está seleccionado cambia de color */
+    input[type="radio"]:checked + label {
+      background: cornflowerblue;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="numeros">
+    <input type="radio" id="n1" name="num">
+    <label class="num" for="n1">1</label>
+
+    <input type="radio" id="n2" name="num">
+    <label class="num" for="n2">2</label>
+
+    <input type="radio" id="n3" name="num">
+    <label class="num" for="n3">3</label>
+
+    <input type="radio" id="n4" name="num">
+    <label class="num" for="n4">4</label>
+
+    <input type="radio" id="n5" name="num">
+    <label class="num" for="n5">5</label>
+  </div>
+
+</body>
+</html>
